@@ -1,0 +1,70 @@
+:root{
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --muted:#767676;
+  --accent:#2a9d8f;
+  --accent-2:#e76f51;
+}
+
+*{box-sizing:border-box;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial}
+
+body{margin:0;background:var(--bg);color:#111}
+
+.app-grid{
+  display:grid;
+  grid-template-columns:260px 1fr;
+  gap:20px;
+  padding:20px;
+  min-height:100vh;
+}
+
+/* Sidebar */
+.sidebar{
+  background:var(--card);
+  padding:16px;
+  border-radius:8px;
+  box-shadow:0 2px 6px rgba(0,0,0,0.05);
+}
+.sidebar h2{margin:0 0 12px 0;font-size:16px}
+.patient-list{list-style:none;padding:0;margin:0}
+.patient-item{display:flex;gap:12px;align-items:center;padding:8px;border-radius:6px}
+.patient-item img{width:48px;height:48px;border-radius:8px;object-fit:cover}
+.patient-item.active{background:linear-gradient(90deg,#eafaf6, #f2fff9)}
+
+.patient-name{font-weight:600}
+.patient-sub{font-size:12px;color:var(--muted)}
+
+/* Main */
+.main{background:transparent}
+.header{margin-bottom:12px}
+.header h1{margin:0;font-size:20px}
+
+/* Chart card */
+.chart-card{background:var(--card);padding:16px;border-radius:8px;margin-bottom:16px;box-shadow:0 2px 6px rgba(0,0,0,0.04)}
+
+/* Vitals row */
+.vitals-row{display:flex;gap:16px;margin-bottom:16px}
+.vital-card{flex:1;background:var(--card);padding:12px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,0.04)}
+.vital-value{font-size:20px;margin:8px 0;font-weight:700}
+.muted{color:var(--muted);font-size:13px}
+
+/* Details */
+.details-row{display:flex;gap:16px;align-items:flex-start}
+.diagnostic-list{flex:2;background:var(--card);padding:12px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,0.04)}
+.diagnostic-list table{width:100%;border-collapse:collapse}
+.diagnostic-list th{text-align:left;padding:6px;font-weight:600;color:var(--muted)}
+.diagnostic-list td{padding:6px;border-top:1px solid #f0f0f0}
+
+/* Profile aside */
+.profile-card{flex:0 0 260px;background:var(--card);padding:12px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,0.04);text-align:center}
+.profile-photo{width:120px;height:120px;border-radius:12px;object-fit:cover;margin-bottom:8px}
+.btn{display:inline-block;padding:10px 14px;background:var(--accent);color:#fff;border-radius:8px;border:none;cursor:pointer;margin-top:12px}
+.error{color:#b00020}
+
+/* Responsive */
+@media (max-width:980px){
+  .app-grid{grid-template-columns:1fr; padding:12px}
+  .details-row{flex-direction:column}
+  .vitals-row{flex-direction:column}
+  .profile-card{width:100%}
+}
